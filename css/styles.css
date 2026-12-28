@@ -740,29 +740,36 @@ section { padding-block: clamp(3rem, 6vw, 5rem); }
 }
 @media (max-width: 820px) { .espera-grid { grid-template-columns: 1fr; } }
 
-/* Formulario rápido */
-#contacto-rapido { background: var(--cute-mint); }
-#contacto-rapido form {
+/* Formularios */
+#contacto-rapido, #formulario { background: var(--cute-mint); }
+:is(#contacto-rapido, #formulario) form {
   gap: 0;
   background: var(--white);
   padding: clamp(1.5rem, 5vw, 2.8rem);
   border-radius: 32px;
   box-shadow: 0 18px 40px rgba(94, 61, 40, 0.14);
 }
-#contacto-rapido .grid-2 { gap: 0 1rem; }
-#contacto-rapido label { padding-left: 0.6rem; }
-#contacto-rapido input,
-#contacto-rapido textarea {
+:is(#contacto-rapido, #formulario) .grid-2 { gap: 0 1rem; }
+:is(#contacto-rapido, #formulario) label { padding-left: 0.6rem; }
+:is(#contacto-rapido, #formulario) :is(input, select),
+:is(#contacto-rapido, #formulario) textarea {
   background: var(--evergreen-pearl);
   border: 2px solid transparent;
   border-radius: 999px;
   padding: 0.85rem 1.25rem;
 }
-#contacto-rapido textarea { border-radius: 22px; }
-#contacto-rapido input:focus,
-#contacto-rapido textarea:focus {
+:is(#contacto-rapido, #formulario) textarea { border-radius: 22px; }
+:is(#contacto-rapido, #formulario) :is(input, select):focus,
+:is(#contacto-rapido, #formulario) textarea:focus {
   background: var(--white);
   border-color: var(--dull-cyan);
   box-shadow: 0 0 0 4px var(--cute-mint);
 }
-#contacto-rapido .btn { border-radius: 999px; justify-self: center; min-width: min(100%, 260px); }
+:is(#contacto-rapido, #formulario) .btn { border-radius: 999px; justify-self: center; min-width: min(100%, 260px); }
+
+#formulario .contact-side-card { border-radius: 32px; background: var(--evergreen-pearl); }
+.contact-side-card .btn { border-radius: 999px; }
+.btn-booksy { width: 100%; margin-top: 0.8rem; }
+
+/* Salto a Cursos: deja libre el encabezado fijo */
+#cursos { scroll-margin-top: calc(var(--header-h, 110px) + 24px); }
